@@ -1,0 +1,231 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Catch the Food</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="sky" aria-label="Blue sky with drifting clouds">
+      <div class="sun" aria-hidden="true"></div>
+      <div class="scoreboard" aria-label="Game scoreboard">
+        <div>Time: <span id="timer">60</span>s</div>
+        <div>Level: <span id="level">1</span></div>
+        <div>Score: <span id="score">0</span> / <span id="target-score">10</span></div>
+        <div>Lives: <span id="lives" aria-label="3 lives">❤️❤️❤️</span></div>
+        <p id="game-message" aria-live="polite">Clear all 3 levels before time runs out. Fast food costs 2 points and a life.</p>
+      </div>
+      <aside class="order-panel" aria-label="Current recipe order">
+        <h2>Recipe order</h2>
+        <p>Catch each ingredient in order:</p>
+        <ol class="order-list" id="order-list"></ol>
+      </aside>
+      <div class="cloud cloud-one" aria-hidden="true">
+        <svg viewBox="0 0 220 120">
+          <path
+            fill="currentColor"
+            d="M47 98a34 34 0 0 1-3-68 48 48 0 0 1 91-5 38 38 0 0 1 37 73H47Z"
+          />
+        </svg>
+      </div>
+      <div class="cloud cloud-two" aria-hidden="true">
+        <svg viewBox="0 0 220 120">
+          <path
+            fill="currentColor"
+            d="M47 98a34 34 0 0 1-3-68 48 48 0 0 1 91-5 38 38 0 0 1 37 73H47Z"
+          />
+        </svg>
+      </div>
+      <div class="cloud cloud-three" aria-hidden="true">
+        <svg viewBox="0 0 220 120">
+          <path
+            fill="currentColor"
+            d="M47 98a34 34 0 0 1-3-68 48 48 0 0 1 91-5 38 38 0 0 1 37 73H47Z"
+          />
+        </svg>
+      </div>
+      <div class="cloud cloud-four" aria-hidden="true">
+        <svg viewBox="0 0 220 120">
+          <path
+            fill="currentColor"
+            d="M47 98a34 34 0 0 1-3-68 48 48 0 0 1 91-5 38 38 0 0 1 37 73H47Z"
+          />
+        </svg>
+      </div>
+      <div class="ground" aria-hidden="true"></div>
+      <aside class="food-stall" aria-label="Joshua's food stall">
+        <div class="stall-sign">JOSHUA</div>
+        <div class="stall-awning"></div>
+        <div class="stall-counter">
+          <div class="stall-window" aria-hidden="true">
+            <span>🍎</span><span>🥕</span><span>🍔</span>
+          </div>
+        </div>
+          
+        <div class="stall-legs"><span></span><span></span></div>
+      </aside>
+      <div class="waiter">
+        <div class="burger-stack" id="burger-stack" aria-hidden="true"></div>
+        <svg
+          viewBox="0 0 260 400"
+          role="img"
+          aria-labelledby="waiter-title waiter-description"
+        >
+          <title id="waiter-title"></title>
+          <desc id="waiter-description">A smiling waiter stands on the grass and holds an empty plate above his head with both hands.</desc>
+          <ellipse cx="130" cy="386" rx="54" ry="9" fill="#287d43" opacity="0.22" />
+
+          <path d="M108 246 101 360q0 12 12 12h10l10-105 9 105h13q11 0 10-12l-8-114Z" fill="#34445d" />
+          <path d="M103 358h22l-2 17h-36q-5-8 4-13Z" fill="#26354a" />
+          <path d="M140 358h22l14 8q9 5 4 13h-39Z" fill="#26354a" />
+
+          <path d="M101 159 83 150q-8-4-7-13l9-89q1-10 11-9l5 1q10 1 9 11l-7 76 17 22Z" fill="#f3f6f7" />
+          <path d="M159 159 177 150q8-4 7-13l-9-89q-1-10-11-9l-5 1q-10 1-9 11l7 76-17 22Z" fill="#f3f6f7" />
+
+          <g class="plate">
+            <ellipse cx="130" cy="20" rx="65" ry="12" fill="#d9e8ed" />
+            <ellipse cx="130" cy="15" rx="65" ry="12" fill="#fff" stroke="#91b8c5" stroke-width="3" />
+            <ellipse cx="130" cy="13" rx="49" ry="6" fill="#eff8fa" />
+          </g>
+          <path d="M78 23q-3-7 4-11l8-2q7 1 8 8l-1 11-13 2q-6-2-6-8Z" fill="#efbb94" />
+          <path d="M182 23q3-7-4-11l-8-2q-7 1-8 8l1 11 13 2q6-2 6-8Z" fill="#efbb94" />
+
+          <path d="M104 146h52l16 100q-42 21-84 0l11-100Z" fill="#fff" />
+          <path d="m105 148 25 21-17 25-16-37Z" fill="#dce8ed" />
+          <path d="m155 148-25 21 17 25 17-37Z" fill="#dce8ed" />
+          <path d="m121 169 9 12 9-12-5-8h-8Z" fill="#e85e58" />
+          <path d="m130 181-8 10 8 38 8-38Z" fill="#d94b4c" />
+          <path d="m111 246-4 14q23 10 47 0l-4-14Z" fill="#354660" />
+          <circle cx="130" cy="202" r="2" fill="#9baab3" />
+          <circle cx="130" cy="216" r="2" fill="#9baab3" />
+
+          <path d="M113 130h34v31q-17 13-34 0Z" fill="#e7ad87" />
+          <path d="M89 92q0-43 41-43t41 43v28q0 34-41 34t-41-34Z" fill="#f3bd96" />
+          <path d="M88 96q-6-44 25-55 33-12 55 12 12 13 8 40l-9-18q-19 2-36-14-12 18-41 19Z" fill="#4a332d" />
+          <path d="M93 105q-12-5-11 8t13 12m76-20q12-5 11 8t-13 12" fill="#f3bd96" />
+          <path d="M105 105q6-5 13 0m22 0q7-5 13 0" fill="none" stroke="#513b35" stroke-width="3" stroke-linecap="round" />
+          <g class="normal-eyes">
+            <ellipse cx="112" cy="113" rx="2.5" ry="3.5" fill="#34445d" />
+            <ellipse cx="147" cy="113" rx="2.5" ry="3.5" fill="#34445d" />
+          </g>
+          <g class="shocked-eyes">
+            <ellipse cx="112" cy="113" rx="5" ry="7" fill="#fff" stroke="#513b35" stroke-width="2" />
+            <ellipse cx="147" cy="113" rx="5" ry="7" fill="#fff" stroke="#513b35" stroke-width="2" />
+            <ellipse cx="112" cy="114" rx="2.5" ry="3.5" fill="#34445d" />
+            <ellipse cx="147" cy="114" rx="2.5" ry="3.5" fill="#34445d" />
+          </g>
+          <path class="normal-mouth" d="M119 130q11 10 22 0" fill="none" stroke="#b65d58" stroke-width="3" stroke-linecap="round" />
+          <ellipse class="shocked-mouth" cx="130" cy="132" rx="5" ry="7" fill="#8c3d3d" />
+          <path d="M123 120q7 4 14 0" fill="none" stroke="#d99c78" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </div>
+    </main>
+    <script src="food.js" defer></script>
+    <script src="menu.js" defer></script>
+    <script src="gameover.js" defer></script>
+    <script>
+      const waiter = document.querySelector(".waiter");
+      const stallElement = document.querySelector(".food-stall");
+      const gameArea = document.querySelector(".sky");
+      const heldArrowKeys = new Set();
+      let waiterX = window.innerWidth / 2;
+      let keyboardFrame = null;
+      let lastKeyboardFrame = 0;
+      let neutralGamma = null;
+      let tiltEnabled = false;
+
+      function moveWaiter(requestedX) {
+        const skyBounds = gameArea.getBoundingClientRect();
+        const stallBounds = stallElement.getBoundingClientRect();
+        const waiterHalfWidth = waiter.offsetWidth / 2;
+        const stallIsLeft = stallBounds.left < skyBounds.left + gameArea.clientWidth / 2;
+        const minX = stallIsLeft
+          ? stallBounds.right - skyBounds.left + waiterHalfWidth + 12
+          : waiterHalfWidth;
+        const maxX = stallIsLeft
+          ? gameArea.clientWidth - waiterHalfWidth
+          : stallBounds.left - skyBounds.left - waiterHalfWidth - 12;
+        const x = Math.min(Math.max(requestedX, Math.min(minX, maxX)), maxX);
+        waiterX = x;
+        waiter.style.setProperty("--waiter-x", `${x}px`);
+      }
+
+      function moveWithArrowKeys(now) {
+        const direction =
+          Number(heldArrowKeys.has("ArrowRight")) - Number(heldArrowKeys.has("ArrowLeft"));
+        if (!direction) {
+          keyboardFrame = null;
+          lastKeyboardFrame = 0;
+          return;
+        }
+
+        const elapsed = lastKeyboardFrame ? Math.min((now - lastKeyboardFrame) / 1000, 0.05) : 0;
+        lastKeyboardFrame = now;
+        moveWaiter(waiterX + direction * 420 * elapsed);
+        keyboardFrame = window.requestAnimationFrame(moveWithArrowKeys);
+      }
+
+      function updateTiltStatus(message) {
+        const status = document.querySelector(".tilt-status");
+        if (status) status.textContent = message;
+      }
+
+      function handleDeviceOrientation(event) {
+        if (typeof event.gamma !== "number") return;
+        if (neutralGamma === null) neutralGamma = event.gamma;
+
+        const tilt = Math.max(-1, Math.min(1, (event.gamma - neutralGamma) / 25));
+        const maxTravel = Math.max(0, gameArea.clientWidth / 2 - waiter.offsetWidth / 2);
+        moveWaiter(gameArea.clientWidth / 2 + tilt * maxTravel);
+      }
+
+      async function enableTiltControls() {
+        if (tiltEnabled) {
+          updateTiltStatus("Tilt controls are already enabled.");
+          return;
+        }
+
+        const orientationApi = window.DeviceOrientationEvent;
+        if (!orientationApi) {
+          updateTiltStatus("Tilt sensing is not supported here. Use touch or arrow keys.");
+          return;
+        }
+
+        if (typeof orientationApi.requestPermission === "function") {
+          try {
+            const permission = await orientationApi.requestPermission();
+            if (permission !== "granted") {
+              updateTiltStatus("Motion access was not granted. Use touch or arrow keys.");
+              return;
+            }
+          } catch (error) {
+            updateTiltStatus(`Could not enable tilt: ${String(error)}`);
+            return;
+          }
+        }
+
+        neutralGamma = null;
+        tiltEnabled = true;
+        window.addEventListener("deviceorientation", handleDeviceOrientation);
+        updateTiltStatus("Tilt enabled. Hold your phone level, then tilt left or right.");
+      }
+
+      moveWaiter(window.innerWidth / 2);
+      window.addEventListener("pointermove", (event) => moveWaiter(event.clientX));
+      window.addEventListener("resize", () => moveWaiter(window.innerWidth / 2));
+      window.addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        heldArrowKeys.add(event.key);
+        if (keyboardFrame === null) {
+          keyboardFrame = window.requestAnimationFrame(moveWithArrowKeys);
+        }
+      });
+      window.addEventListener("keyup", (event) => heldArrowKeys.delete(event.key));
+      window.addEventListener("blur", () => heldArrowKeys.clear());
+      window.addEventListener("enable-tilt-controls", enableTiltControls);
+    </script>
+  </body>
+</html>
