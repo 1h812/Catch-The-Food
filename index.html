@@ -17,10 +17,9 @@
         <div>Lives: <span id="lives" aria-label="3 lives">❤️❤️❤️</span></div>
         <p id="game-message" aria-live="polite">Clear all 3 levels before time runs out. Fast food costs 2 points and a life.</p>
       </div>
-      <aside class="order-panel" aria-label="Current recipe order">
-        <h2>Recipe order</h2>
-        <p>Catch each ingredient in order:</p>
-        <ol class="order-list" id="order-list"></ol>
+      <aside class="order-panel" aria-label="Next ingredient">
+        <h2>Catch this next</h2>
+        <ol class="order-list" id="order-list" aria-live="polite"></ol>
       </aside>
       <div class="cloud cloud-one" aria-hidden="true">
         <svg viewBox="0 0 220 120">
@@ -55,17 +54,6 @@
         </svg>
       </div>
       <div class="ground" aria-hidden="true"></div>
-      <aside class="food-stall" aria-label="Joshua's food stall">
-        <div class="stall-sign">JOSHUA</div>
-        <div class="stall-awning"></div>
-        <div class="stall-counter">
-          <div class="stall-window" aria-hidden="true">
-            <span>🍎</span><span>🥕</span><span>🍔</span>
-          </div>
-        </div>
-          
-        <div class="stall-legs"><span></span><span></span></div>
-      </aside>
       <div class="waiter">
         <div class="burger-stack" id="burger-stack" aria-hidden="true"></div>
         <svg
@@ -127,7 +115,6 @@
     <script src="gameover.js" defer></script>
     <script>
       const waiter = document.querySelector(".waiter");
-      const stallElement = document.querySelector(".food-stall");
       const gameArea = document.querySelector(".sky");
       const heldArrowKeys = new Set();
       let waiterX = window.innerWidth / 2;
@@ -138,16 +125,11 @@
 
       function moveWaiter(requestedX) {
         const skyBounds = gameArea.getBoundingClientRect();
-        const stallBounds = stallElement.getBoundingClientRect();
         const waiterHalfWidth = waiter.offsetWidth / 2;
-        const stallIsLeft = stallBounds.left < skyBounds.left + gameArea.clientWidth / 2;
-        const minX = stallIsLeft
-          ? stallBounds.right - skyBounds.left + waiterHalfWidth + 12
-          : waiterHalfWidth;
-        const maxX = stallIsLeft
-          ? gameArea.clientWidth - waiterHalfWidth
-          : stallBounds.left - skyBounds.left - waiterHalfWidth - 12;
-        const x = Math.min(Math.max(requestedX, Math.min(minX, maxX)), maxX);
+        const minX = waiterHalfWidth;
+        const maxX = gameArea.clientWidth - waiterHalfWidth;
+        const localX = requestedX - skyBounds.left;
+        const x = Math.min(Math.max(localX, minX), maxX);
         waiterX = x;
         waiter.style.setProperty("--waiter-x", `${x}px`);
       }
@@ -163,7 +145,7 @@
 
         const elapsed = lastKeyboardFrame ? Math.min((now - lastKeyboardFrame) / 1000, 0.05) : 0;
         lastKeyboardFrame = now;
-        moveWaiter(waiterX + direction * 420 * elapsed);
+        moveWaiter(gameArea.getBoundingClientRect().left + waiterX + direction * 420 * elapsed);
         keyboardFrame = window.requestAnimationFrame(moveWithArrowKeys);
       }
 
@@ -178,7 +160,7 @@
 
         const tilt = Math.max(-1, Math.min(1, (event.gamma - neutralGamma) / 25));
         const maxTravel = Math.max(0, gameArea.clientWidth / 2 - waiter.offsetWidth / 2);
-        moveWaiter(gameArea.clientWidth / 2 + tilt * maxTravel);
+        moveWaiter(gameArea.getBoundingClientRect().left + gameArea.clientWidth / 2 + tilt * maxTravel);
       }
 
       async function enableTiltControls() {
@@ -212,9 +194,11 @@
         updateTiltStatus("Tilt enabled. Hold your phone level, then tilt left or right.");
       }
 
-      moveWaiter(window.innerWidth / 2);
+      moveWaiter(gameArea.getBoundingClientRect().left + gameArea.clientWidth / 2);
       window.addEventListener("pointermove", (event) => moveWaiter(event.clientX));
-      window.addEventListener("resize", () => moveWaiter(window.innerWidth / 2));
+      window.addEventListener("resize", () => {
+        moveWaiter(gameArea.getBoundingClientRect().left + gameArea.clientWidth / 2);
+      });
       window.addEventListener("keydown", (event) => {
         if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
         event.preventDefault();
