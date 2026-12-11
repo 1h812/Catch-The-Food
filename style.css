@@ -38,71 +38,6 @@ body {
     0 0 5rem 1.8rem rgba(255, 244, 187, 0.28);
 }
 
-.food-stall {
-  position: absolute;
-  z-index: 1;
-  bottom: clamp(4rem, 8vh, 6rem);
-  left: 4%;
-  width: clamp(9rem, 16vw, 13rem);
-  pointer-events: none;
-  filter: drop-shadow(0 0.45rem 0.4rem rgba(62, 74, 54, 0.24));
-}
-
-.stall-sign {
-  position: relative;
-  z-index: 1;
-  width: 76%;
-  margin: 0 auto -0.1rem;
-  padding: 0.3rem 0.4rem;
-  border: 3px solid #875330;
-  border-radius: 0.55rem 0.55rem 0.2rem 0.2rem;
-  background: #fff4bb;
-  color: #875330;
-  font: 900 0.9rem/1 system-ui, sans-serif;
-  letter-spacing: 0.14em;
-  text-align: center;
-  box-shadow: inset 0 0.12rem rgba(255, 255, 255, 0.8);
-}
-
-.stall-awning {
-  height: 2rem;
-  border: 3px solid #875330;
-  border-radius: 0.7rem 0.7rem 0.2rem 0.2rem;
-  background: repeating-linear-gradient(90deg, #e85a4f 0 1.4rem, #fff8e9 1.4rem 2.8rem);
-}
-
-.stall-counter {
-  position: relative;
-  height: 3.8rem;
-  border: 3px solid #875330;
-  border-top: 0;
-  background: linear-gradient(90deg, #f3c16d, #e9a34f 50%, #f3c16d);
-}
-
-.stall-window {
-  position: absolute;
-  inset: 0.45rem 0.65rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-evenly;
-  border: 2px solid rgba(135, 83, 48, 0.6);
-  border-radius: 0.45rem;
-  background: rgba(255, 248, 233, 0.85);
-  font-size: 1.25rem;
-}
-
-.stall-legs {
-  display: flex;
-  justify-content: space-between;
-  padding: 0 0.9rem;
-}
-
-.stall-legs span {
-  width: 0.6rem;
-  height: 0.65rem;
-  background: #875330;
-}
-
 .cloud {
   position: absolute;
   width: clamp(10rem, 23vw, 19rem);
@@ -371,11 +306,6 @@ body.hard-mode .order-panel {
   font-size: 0.95rem;
 }
 
-.order-panel p {
-  margin: 0 0 0.4rem;
-  font-size: 0.72rem;
-}
-
 .order-list {
   display: grid;
   gap: 0.15rem;
@@ -387,20 +317,17 @@ body.hard-mode .order-panel {
 .order-list li {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.18rem 0.35rem;
-  border-radius: 0.4rem;
+  min-height: 2.8rem;
+  gap: 0.5rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
   background: rgba(211, 239, 244, 0.55);
 }
 
 .order-list li.current {
   outline: 2px solid #ff9f43;
   background: #fff2d6;
-}
-
-.order-list li.complete {
-  color: #45864e;
-  text-decoration: line-through;
+  box-shadow: 0 0.15rem 0.35rem rgba(228, 125, 39, 0.16);
 }
 
 .burger-stack {
@@ -754,39 +681,11 @@ body.hard-mode .order-panel {
     font-size: 0.82rem;
   }
 
-  .order-panel p {
-    font-size: 0.62rem;
-  }
 }
 
 @media (max-width: 640px) {
-  .food-stall {
-    right: 0.75rem;
-    left: auto;
-    width: 6rem;
-  }
-
   .waiter {
     width: clamp(7rem, 30vw, 11rem);
     height: clamp(10.75rem, 46vw, 16.9rem);
-  }
-
-  .stall-sign {
-    padding: 0.25rem 0.1rem;
-    font-size: 0.62rem;
-    letter-spacing: 0.08em;
-  }
-
-  .stall-awning {
-    height: 1.35rem;
-  }
-
-  .stall-counter {
-    height: 2.5rem;
-  }
-
-  .stall-window {
-    inset: 0.3rem 0.4rem;
-    font-size: 0.9rem;
   }
 }
