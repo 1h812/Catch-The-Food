@@ -3,7 +3,6 @@
 const sky = document.querySelector(".sky");
 const plate = document.querySelector(".plate");
 const waiterCharacter = document.querySelector(".waiter");
-const foodStall = document.querySelector(".food-stall");
 const scoreElement = document.querySelector("#score");
 const timerElement = document.querySelector("#timer");
 const levelElement = document.querySelector("#level");
@@ -138,7 +137,7 @@ function loseLife(message) {
   livesElement.textContent = "❤️".repeat(lives);
   livesElement.setAttribute("aria-label", `${lives} ${lives === 1 ? "life" : "lives"}`);
   if (lives === 0) {
-    endGame(false, "The waiter ran out of lives! Try again.");
+    endGame(false, "You ran out of lives! Try again.");
     window.dispatchEvent(new CustomEvent("game-over"));
     return false;
   }
@@ -154,17 +153,16 @@ function matchesCurrentIngredient(foodType) {
 
 function renderOrderList() {
   orderList.replaceChildren();
-  burgerIngredients.forEach((ingredient, index) => {
-    const item = document.createElement("li");
-    const illustration = document.createElement("span");
-    illustration.className = `burger-ingredient ${ingredient.className}`;
-    illustration.setAttribute("aria-hidden", "true");
-    const name = document.createElement("span");
-    name.textContent = ingredient.name;
-    item.append(illustration, name);
-    if (index === 0) item.classList.add("current");
-    orderList.append(item);
-  });
+  const ingredient = burgerIngredients[ingredientIndex];
+  const item = document.createElement("li");
+  const illustration = document.createElement("span");
+  illustration.className = `burger-ingredient ${ingredient.className}`;
+  illustration.setAttribute("aria-hidden", "true");
+  const name = document.createElement("span");
+  name.textContent = ingredient.name;
+  item.append(illustration, name);
+  item.classList.add("current");
+  orderList.append(item);
 }
 
 function jumpWaiter() {
@@ -208,7 +206,7 @@ function animateRat(now) {
 
   if (ratTouchesWaiter && !waiterJumping && !ratHasHitWaiter) {
     ratHasHitWaiter = true;
-    loseLife("The rat tripped the waiter! Jump with Spacebar next time.");
+    loseLife("The rat tripped you! Jump with Spacebar next time.");
   } else if (!ratTouchesWaiter) {
     ratHasHitWaiter = false;
   }
@@ -279,16 +277,10 @@ function dropFood() {
   }
   const food = document.createElement("span");
   const skyBounds = sky.getBoundingClientRect();
-  const stallBounds = foodStall.getBoundingClientRect();
-  const stallIsLeft = stallBounds.left < skyBounds.left + sky.clientWidth / 2;
   const waiterHalfWidth = waiterCharacter.offsetWidth / 2;
   const clearance = 32;
-  const minX = stallIsLeft
-    ? stallBounds.right - skyBounds.left + waiterHalfWidth + 12
-    : waiterHalfWidth;
-  let maxX = stallIsLeft
-    ? sky.clientWidth - waiterHalfWidth
-    : stallBounds.left - skyBounds.left - waiterHalfWidth - 12;
+  const minX = waiterHalfWidth;
+  let maxX = sky.clientWidth - waiterHalfWidth;
   if (hardMode) {
     const panelBounds = orderPanel.getBoundingClientRect();
     maxX = Math.min(maxX, panelBounds.left - skyBounds.left - clearance);
@@ -330,6 +322,7 @@ function dropFood() {
     food.style.transform = `translate(-50%, 0) rotate(${rotation}deg)`;
 
     const foodBounds = food.getBoundingClientRect();
+
     const plateBounds = plate.getBoundingClientRect();
     const landedOnPlate =
       foodBounds.right > plateBounds.left &&
@@ -344,8 +337,6 @@ function dropFood() {
           const ingredient = document.createElement("span");
           ingredient.className = `burger-ingredient ${burgerIngredients[ingredientIndex].className}`;
           burgerStack.append(ingredient);
-          orderList.children[ingredientIndex].classList.remove("current");
-          orderList.children[ingredientIndex].classList.add("complete");
           ingredientIndex += 1;
           score = ingredientIndex;
           scoreElement.textContent = String(score);
@@ -371,7 +362,7 @@ function dropFood() {
               }
             }
           } else {
-            orderList.children[ingredientIndex].classList.add("current");
+            renderOrderList();
             const nextMessage = `Catch ${burgerIngredients[ingredientIndex].name.toLowerCase()} next.`;
             gameMessage.textContent = levelIndex === 3
               ? `Nice! Press Spacebar to jump the rat. ${nextMessage}`
@@ -382,12 +373,10 @@ function dropFood() {
           if (ingredientIndex > 0) {
             const lostIngredientIndex = ingredientIndex - 1;
             burgerStack.lastElementChild.remove();
-            orderList.children[ingredientIndex].classList.remove("current");
-            orderList.children[lostIngredientIndex].classList.remove("complete");
-            orderList.children[lostIngredientIndex].classList.add("current");
             ingredientIndex = lostIngredientIndex;
             score = ingredientIndex;
             scoreElement.textContent = String(score);
+            renderOrderList();
             message = `Wrong catch! Lost the top ingredient. Catch ${burgerIngredients[ingredientIndex].name.toLowerCase()} next.`;
           }
           loseLife(message);
@@ -433,7 +422,7 @@ function startGame(event) {
     levelElement.textContent = String(levelIndex + 1);
     document.body.classList.add("hard-mode");
     targetScoreElement.textContent = String(burgerIngredients.length);
-    gameMessage.textContent = "Catch each recipe in order across 4 levels. You have 120 seconds; orders get longer and food falls faster. Wrong catches cost a life and knock off the top ingredient.";
+    gameMessage.textContent = "";
     renderOrderList();
   }
 
